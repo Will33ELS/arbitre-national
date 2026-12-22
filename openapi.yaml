@@ -1,0 +1,239 @@
+openapi: 3.0.3
+info:
+  title: Pain au chocolat ou chocolatine — API
+  version: '1'
+  description: >-
+    API publique, anonyme, servie sous le préfixe /api derrière CloudFront.
+    Versionnement par l'en-tête X-Api-Version (valeur 1) ; sans l'en-tête, la version 1 s'applique.
+    Les consommateurs ignorent les champs inconnus. Chaque unité fournisseuse possède ses routes.
+paths:
+  /api/votes:
+    post:
+      summary: Enregistrer un vote anonyme
+      operationId: enregistrerVote
+      parameters:
+        - $ref: '#/components/parameters/XApiVersion'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [camp, codeDepartement]
+              properties:
+                camp:
+                  type: string
+                  enum: [pain-au-chocolat, chocolatine]
+                codeDepartement:
+                  type: string
+                  description: >-
+                    Code exact du référentiel de 101 départements (01 à 19, 2A, 2B, 21 à 95,
+                    971 à 974, 976), sensible à la casse.
+      responses:
+        '201':
+          description: Vote enregistré
+        '400':
+          description: Corps, camp, département ou version invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+        '429':
+          description: Trop d'envois (limite posée par u4-durcissement)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErreurLimite'
+        '500':
+          description: Erreur serveur
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+  /api/resultats:
+    get:
+      summary: Résultats par département (lecture fortement cohérente, jamais mise en cache)
+      operationId: lireResultats
+      parameters:
+        - $ref: '#/components/parameters/XApiVersion'
+      responses:
+        '200':
+          description: Un élément par département, y compris sans vote
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [departements]
+                properties:
+                  departements:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ResultatDepartement'
+        '400':
+          description: Version non gérée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+        '500':
+          description: Erreur serveur
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+  /api/argumentaire:
+    get:
+      summary: Argumentaire IA neutre (cache DynamoDB, mis en cache 60 s par CloudFront)
+      operationId: lireArgumentaire
+      parameters:
+        - $ref: '#/components/parameters/XApiVersion'
+      responses:
+        '200':
+          description: Argumentaire en cache, ou généré à la première demande
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Argumentaire'
+        '400':
+          description: Version non gérée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+        '503':
+          description: >-
+            Argumentaire indisponible (génération en cours ou en échec, sans texte en cache) ;
+            l'en-tête Retry-After (5 secondes) invite à relire.
+          headers:
+            Retry-After:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+  /api/argumentaire/regeneration:
+    post:
+      summary: Régénérer l'argumentaire (administration, clé requise)
+      operationId: regenererArgumentaire
+      parameters:
+        - $ref: '#/components/parameters/XApiVersion'
+        - name: X-Cle-Administration
+          in: header
+          required: true
+          description: Clé d'administration (au moins 32 caractères) ; jamais journalisée.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Nouvel argumentaire écrit, version incrémentée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Argumentaire'
+        '400':
+          description: Version non gérée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+        '401':
+          description: Clé absente ou incorrecte
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+        '409':
+          description: Une génération est en cours ou vient d'échouer (temps de repos de 30 secondes)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+        '503':
+          description: Génération en échec ; l'ancien texte est conservé
+          headers:
+            Retry-After:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+components:
+  parameters:
+    XApiVersion:
+      name: X-Api-Version
+      in: header
+      required: false
+      schema:
+        type: string
+        default: '1'
+  schemas:
+    Erreur:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum:
+            - donnees_invalides
+            - erreur_interne
+            - version_non_geree
+            - non_autorise
+            - generation_en_cours
+            - argumentaire_indisponible
+        message:
+          type: string
+    Argumentaire:
+      type: object
+      required: [versionArgumentaire, texte, dateGeneration]
+      properties:
+        versionArgumentaire:
+          type: string
+          description: Version du texte, entier décimal exprimé en chaîne.
+        texte:
+          type: string
+          description: Deux paragraphes de texte brut, 150 à 250 mots, séparés par une ligne vide.
+        dateGeneration:
+          type: string
+          format: date-time
+    ErreurLimite:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum: [trop_de_requetes]
+        message:
+          type: string
+    ResultatDepartement:
+      type: object
+      required:
+        - codeDepartement
+        - nom
+        - zone
+        - compteurPainAuChocolat
+        - compteurChocolatine
+        - campMajoritaire
+        - pourcentagePainAuChocolat
+        - pourcentageChocolatine
+      properties:
+        codeDepartement:
+          type: string
+        nom:
+          type: string
+        zone:
+          type: string
+          enum: [metropole, corse, outre-mer]
+        compteurPainAuChocolat:
+          type: integer
+        compteurChocolatine:
+          type: integer
+        campMajoritaire:
+          type: string
+          enum: [pain-au-chocolat, chocolatine, egalite, aucun-vote]
+        pourcentagePainAuChocolat:
+          type: integer
+        pourcentageChocolatine:
+          type: integer

@@ -1,0 +1,92 @@
+:root {
+  --fond: #fff8f0;
+  --texte: #2b1d14;
+  --accent: #7a3e00;
+  --accent-texte: #ffffff;
+  --erreur: #9b1c1c;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+fieldset {
+  border: 1px solid var(--texte);
+  border-radius: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.choix {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.choix input {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.champ {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+select,
+button {
+  min-height: 44px;
+  font: inherit;
+}
+
+select {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+button {
+  min-width: 44px;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-texte);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--texte);
+  outline-offset: 2px;
+}
+
+.message-erreur {
+  color: var(--erreur);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.argumentaire-meta {
+  font-size: 0.9rem;
+  font-style: italic;
+}

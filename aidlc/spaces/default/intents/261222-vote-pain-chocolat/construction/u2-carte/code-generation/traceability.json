@@ -1,0 +1,32 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-carte",
+  "upstream_ids": ["NFR1.1","NFR3.1","NFR3.3","NFR5.1","NFR5.2","NFR7.2","AC1.1.2","AC2.1.1","AC2.1.2","AC2.2.1","AC2.3.1","AC2.4.1","AC2.5.1","AC2.5.2","AC2.6.1","AC2.6.2","NFR2.1","NFR3.2","NFR5.4","NFR5.5","NFR6.1","NFR7.1","NFR7.3","NFR8.1","NFR8.2"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "N/A", "target": "Servi par CloudFront de u1 ; aucun réglage propre à u2" },
+    { "id": "NFR3.1", "status": "OK", "target": "site/carte.js" },
+    { "id": "NFR3.3", "status": "OK", "target": "scripts/build.sh" },
+    { "id": "NFR5.1", "status": "OK", "target": "site/carte.js" },
+    { "id": "NFR5.2", "status": "N/A", "target": "HTTPS imposé par la configuration CloudFront de u1" },
+    { "id": "NFR7.2", "status": "OK", "target": "site/carte.js" },
+    { "id": "AC1.1.2", "status": "OK", "target": "site/vote.js" },
+    { "id": "AC2.1.1", "status": "OK", "target": "site/carte.js" },
+    { "id": "AC2.1.2", "status": "OK", "target": "site/carte.js" },
+    { "id": "AC2.2.1", "status": "OK", "target": "site/carte.js" },
+    { "id": "AC2.3.1", "status": "OK", "target": "site/carte.js" },
+    { "id": "AC2.4.1", "status": "OK", "target": "site/index.html" },
+    { "id": "AC2.5.1", "status": "OK", "target": "site/carte.js" },
+    { "id": "AC2.5.2", "status": "OK", "target": "site/carte.js" },
+    { "id": "AC2.6.1", "status": "OK", "target": "site/carte.js" },
+    { "id": "AC2.6.2", "status": "OK", "target": "site/carte.css" },
+    { "id": "NFR2.1", "status": "OK", "target": "site/carte.js" },
+    { "id": "NFR3.2", "status": "OK", "target": "scripts/build.sh" },
+    { "id": "NFR5.4", "status": "OK", "target": "scripts/build.sh" },
+    { "id": "NFR5.5", "status": "OK", "target": "scripts/build.sh" },
+    { "id": "NFR6.1", "status": "OK", "target": "site/carte.css" },
+    { "id": "NFR7.1", "status": "OK", "target": "site/carte.js" },
+    { "id": "NFR7.3", "status": "OK", "target": "scripts/build.sh" },
+    { "id": "NFR8.1", "status": "OK", "target": "tests/site/carte.test.ts" },
+    { "id": "NFR8.2", "status": "OK", "target": "eslint.config.js" }
+  ]
+}

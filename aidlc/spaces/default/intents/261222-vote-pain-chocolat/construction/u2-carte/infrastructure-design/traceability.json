@@ -1,0 +1,26 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-carte",
+  "upstream_ids": [
+    "NFR1.1", "NFR2.1", "NFR3.1", "NFR3.2", "NFR3.3", "NFR5.1", "NFR5.2", "NFR5.3",
+    "NFR5.4", "NFR5.5", "NFR6.1", "NFR7.1", "NFR7.2", "NFR7.3", "NFR8.1", "NFR8.2"
+  ],
+  "coverage": [
+    { "id": "NFR1.1", "status": "N/A", "target": "Site statique servi par CloudFront, aucune ressource propre à cette unité" },
+    { "id": "NFR2.1", "status": "OK", "target": "Comportement /api/resultats de CloudFront en CachingDisabled (infrastructure-specification.md)" },
+    { "id": "NFR3.1", "status": "N/A", "target": "Code du navigateur ; aucune ressource AWS" },
+    { "id": "NFR3.2", "status": "OK", "target": "CSP CloudFront de u1 ; contrôle de la page dans cicd-pipeline.md étapes 4 et 6" },
+    { "id": "NFR3.3", "status": "OK", "target": "Comportements CloudFront /api/* de u1 (infrastructure-specification.md)" },
+    { "id": "NFR5.1", "status": "N/A", "target": "Aucune donnée stockée ni collectée (monitoring-design.md)" },
+    { "id": "NFR5.2", "status": "OK", "target": "Redirection HTTPS de CloudFront (infrastructure-specification.md)" },
+    { "id": "NFR5.3", "status": "OK", "target": "Bucket S3 eu-west-3 de u1 (infrastructure-specification.md)" },
+    { "id": "NFR5.4", "status": "OK", "target": "Contrôle de construction du fond de carte (cicd-pipeline.md étape 4)" },
+    { "id": "NFR5.5", "status": "OK", "target": "Pico.css copié dans dist/site par build.sh (infrastructure-specification.md)" },
+    { "id": "NFR6.1", "status": "N/A", "target": "Code du navigateur ; aucune ressource AWS" },
+    { "id": "NFR7.1", "status": "OK", "target": "Mesure indicative après déploiement (cicd-pipeline.md étape 6, monitoring-design.md)" },
+    { "id": "NFR7.2", "status": "N/A", "target": "Comportement du navigateur ; aucune ressource AWS" },
+    { "id": "NFR7.3", "status": "OK", "target": "Contrôle du poids dans build.sh ; compression CloudFront (cicd-pipeline.md étape 4)" },
+    { "id": "NFR8.1", "status": "OK", "target": "Tests et couverture 80 % (cicd-pipeline.md étape 2)" },
+    { "id": "NFR8.2", "status": "OK", "target": "Prettier et ESLint (cicd-pipeline.md étape 1) ; terraform fmt sans objet, aucun Terraform ajouté" }
+  ]
+}

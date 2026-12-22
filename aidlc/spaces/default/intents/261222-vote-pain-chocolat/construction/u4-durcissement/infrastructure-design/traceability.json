@@ -1,0 +1,32 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u4-durcissement",
+  "upstream_ids": [
+    "NFR3.3",
+    "NFR4.1",
+    "NFR3.1",
+    "NFR3.4",
+    "NFR3.2",
+    "NFR4.3",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR6.1",
+    "NFR6.3",
+    "NFR8.9",
+    "NFR8.10"
+  ],
+  "coverage": [
+    { "id": "NFR3.3", "status": "OK", "target": "API Gateway HTTP API : corps 429 par défaut, aucune ressource de réponse personnalisée" },
+    { "id": "NFR4.1", "status": "OK", "target": "Groupes CloudWatch Logs existants de u1 et u3, réutilisés (monitoring-design.md)" },
+    { "id": "NFR3.1", "status": "OK", "target": "route_settings sur aws_apigatewayv2_stage.prod, POST /api/votes, débit 5, pointe 10 (terraform/apigw.tf)" },
+    { "id": "NFR3.4", "status": "OK", "target": "Limite globale par route dans le même route_settings ; risque accepté documenté" },
+    { "id": "NFR3.2", "status": "OK", "target": "Cache CloudFront de GET /api/argumentaire (60 s) ; GET /api/resultats sans cache ni limite, risque accepté consigné dans infrastructure-specification.md" },
+    { "id": "NFR4.3", "status": "OK", "target": "Format d'accès API Gateway existant, sans adresse IP ; test Vitest du .tf" },
+    { "id": "NFR5.1", "status": "N/A", "target": "Aucune nouvelle ressource de stockage : rien à provisionner" },
+    { "id": "NFR5.2", "status": "OK", "target": "Contrôle du dépôt dans verifier.sh et sauvegarde manuelle de l'état local (cicd-pipeline.md, étapes 3 et 6)" },
+    { "id": "NFR6.1", "status": "OK", "target": "axe-core dans Vitest/jsdom, étape 2 de scripts/verifier.sh" },
+    { "id": "NFR6.3", "status": "OK", "target": "Liste de contrôle d'accessibilité manuelle avant production (cicd-pipeline.md, étape 9)" },
+    { "id": "NFR8.9", "status": "OK", "target": "Tests Vitest lisant terraform/*.tf, plus terraform validate et fmt -check" },
+    { "id": "NFR8.10", "status": "OK", "target": "scripts/test-fumee.sh et documentation de déploiement" }
+  ]
+}

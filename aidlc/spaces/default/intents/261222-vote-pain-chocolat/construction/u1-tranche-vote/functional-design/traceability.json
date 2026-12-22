@@ -1,0 +1,98 @@
+{
+  "stage": "functional-design",
+  "unit": "u1-tranche-vote",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.1.3",
+    "AC1.2.1",
+    "AC1.3.1",
+    "AC1.4.1",
+    "AC1.4.2",
+    "AC1.5.1",
+    "AC1.5.2",
+    "AC4.1.1",
+    "AC4.1.2",
+    "AC4.2.1",
+    "AC4.3.1",
+    "AC4.3.2"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.1.1",
+      "status": "OK",
+      "target": "BR1.4, BR2.1"
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "OK",
+      "target": "BR2.7"
+    },
+    {
+      "id": "AC1.1.3",
+      "status": "OK",
+      "target": "BR2.1"
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "OK",
+      "target": "BR2.2"
+    },
+    {
+      "id": "AC1.3.1",
+      "status": "OK",
+      "target": "BR2.3"
+    },
+    {
+      "id": "AC1.4.1",
+      "status": "OK",
+      "target": "BR2.4"
+    },
+    {
+      "id": "AC1.4.2",
+      "status": "OK",
+      "target": "BR2.5"
+    },
+    {
+      "id": "AC1.5.1",
+      "status": "OK",
+      "target": "BR1.1, BR1.2, BR1.3, BR1.7"
+    },
+    {
+      "id": "AC1.5.2",
+      "status": "OK",
+      "target": "BR2.6"
+    },
+    {
+      "id": "AC4.1.1",
+      "status": "Deferred",
+      "target": "code-generation"
+    },
+    {
+      "id": "AC4.1.2",
+      "status": "Deferred",
+      "target": "code-generation"
+    },
+    {
+      "id": "AC4.2.1",
+      "status": "Deferred",
+      "target": "nfr-requirements"
+    },
+    {
+      "id": "AC4.3.1",
+      "status": "OK",
+      "target": "BR1.4, BR1.7"
+    },
+    {
+      "id": "AC4.3.2",
+      "status": "OK",
+      "target": "BR3.1"
+    }
+  ],
+  "reverse": [
+    { "id": "BR1.5", "status": "N/A", "target": "NFR2 : lecture fortement cohérente" },
+    { "id": "BR1.6", "status": "N/A", "target": "FR2.3 : calcul des résultats, sans critère d'acceptation propre dans cette unité" },
+    { "id": "BR1.7", "status": "N/A", "target": "NFR2, NFR5 : stockage et versions de l'API" },
+    { "id": "BR2.8", "status": "N/A", "target": "FR1.3 : protection contre le double clic" }
+  ]
+}

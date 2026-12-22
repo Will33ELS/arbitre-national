@@ -1,0 +1,19 @@
+{
+  "stage": "functional-design",
+  "unit": "u2-carte",
+  "upstream_ids": [
+    "AC2.1.1", "AC2.1.2", "AC2.2.1", "AC2.3.1", "AC2.4.1",
+    "AC2.5.1", "AC2.5.2", "AC2.6.1", "AC2.6.2"
+  ],
+  "coverage": [
+    { "id": "AC2.1.1", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC2.1.2", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC2.2.1", "status": "OK", "target": "frontend-components.md" },
+    { "id": "AC2.3.1", "status": "OK", "target": "frontend-components.md" },
+    { "id": "AC2.4.1", "status": "OK", "target": "frontend-components.md" },
+    { "id": "AC2.5.1", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC2.5.2", "status": "OK", "target": "functional-spec.md" },
+    { "id": "AC2.6.1", "status": "OK", "target": "frontend-components.md" },
+    { "id": "AC2.6.2", "status": "OK", "target": "frontend-components.md" }
+  ]
+}

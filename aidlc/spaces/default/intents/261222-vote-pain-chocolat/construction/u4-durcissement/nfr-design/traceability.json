@@ -1,0 +1,21 @@
+{
+  "stage": "nfr-design",
+  "unit": "u4-durcissement",
+  "upstream_ids": ["NFR3.1","NFR3.2","NFR3.3","NFR3.4","NFR4.1","NFR4.2","NFR4.3","NFR5.1","NFR5.2","NFR6.1","NFR6.2","NFR6.3","NFR8.9","NFR8.10"],
+  "coverage": [
+    { "id": "NFR3.1", "status": "OK", "target": "route_settings POST /votes 5/10 sur le stage prod (Limitation de débit)" },
+    { "id": "NFR3.2", "status": "OK", "target": "route_settings par route ; lectures protégées par CloudFront (Limitation de débit)" },
+    { "id": "NFR3.3", "status": "OK", "target": "corps 429 par défaut, site fondé sur le statut (Réponse 429)" },
+    { "id": "NFR3.4", "status": "OK", "target": "limites acceptées (Limites acceptées)" },
+    { "id": "NFR4.1", "status": "OK", "target": "groupes Lambda et d'accès existants, 14 jours (Journaux)" },
+    { "id": "NFR4.2", "status": "OK", "target": "CloudWatch Logs implicite (Journaux)" },
+    { "id": "NFR4.3", "status": "OK", "target": "format d'accès sans IP, aucune donnée personnelle (Journaux)" },
+    { "id": "NFR5.1", "status": "OK", "target": "aucune donnée ajoutée, régions UE (Données et état)" },
+    { "id": "NFR5.2", "status": "OK", "target": "état local hors dépôt, sauvegarde avant apply (Données et état)" },
+    { "id": "NFR6.1", "status": "OK", "target": "axe-core dans Vitest/jsdom (Accessibilité)" },
+    { "id": "NFR6.2", "status": "OK", "target": "liste de contrôle manuelle (Accessibilité)" },
+    { "id": "NFR6.3", "status": "OK", "target": "contrôles manuels hors jsdom (Accessibilité)" },
+    { "id": "NFR8.9", "status": "OK", "target": "tests Vitest du Terraform, 80 % (Vérification et déploiement)" },
+    { "id": "NFR8.10", "status": "OK", "target": "scripts/test-fumee.sh et procédure de déploiement (Vérification et déploiement)" }
+  ]
+}

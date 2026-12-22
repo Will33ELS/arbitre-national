@@ -1,0 +1,31 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-argumentaire",
+  "version": 1,
+  "writes": [
+    { "path": "src/argumentaire/" },
+    { "path": "src/repository/argumentaire.ts" },
+    { "path": "src/shared/erreurs.ts" },
+    { "path": "site/argumentaire.js" },
+    { "path": "site/index.html" },
+    { "path": "site/style.css" },
+    { "path": "terraform/ouest.tf" },
+    { "path": "terraform/argumentaire.tf" },
+    { "path": "terraform/cloudfront.tf" },
+    { "path": "terraform/dynamodb.tf" },
+    { "path": "terraform/outputs.tf" },
+    { "path": "terraform/variables.tf" },
+    { "path": "scripts/build.sh" },
+    { "path": "scripts/verifier.sh" },
+    { "path": "scripts/verifier-bedrock.sh" },
+    { "path": "openapi.yaml" },
+    { "path": ".gitignore" },
+    { "path": "package.json" },
+    { "path": "package-lock.json" },
+    { "path": "tests/argumentaire/" },
+    { "path": "tests/repository/argumentaire.test.ts" },
+    { "path": "tests/site/argumentaire.test.ts" },
+    { "path": "tests/site/build-site.test.ts" },
+    { "path": "tests/infra/" }
+  ]
+}

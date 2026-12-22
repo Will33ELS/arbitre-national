@@ -1,0 +1,185 @@
+/* Mise en forme de la carte de France (u2-carte).
+   Aucun style en ligne : couleurs et motifs passent par des classes (CSP : default-src 'self').
+   Contrastes mesurés contre le fond de page #fff8f0 (WCAG 2.1 AA, 3:1 minimum sur les remplissages) :
+   pain au chocolat #9a3412, chocolatine #1e4e8c, neutre #6b7280, traits de motif #ffffff. */
+
+:root {
+  --camp-pain-au-chocolat: #9a3412;
+  --camp-chocolatine: #1e4e8c;
+  --camp-neutre: #6b7280;
+  --motif-trait: #ffffff;
+  --separation: #fff8f0;
+}
+
+.carte-section {
+  margin-top: 2rem;
+}
+
+.carte-conteneur {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.carte-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Motifs : la couleur ne porte jamais l'information seule. */
+.motif-fond-pain-au-chocolat {
+  fill: var(--camp-pain-au-chocolat);
+}
+
+.motif-fond-chocolatine {
+  fill: var(--camp-chocolatine);
+}
+
+.motif-fond-neutre {
+  fill: var(--camp-neutre);
+}
+
+.motif-trait {
+  fill: var(--motif-trait);
+}
+
+/* Zones de la carte. */
+.zone {
+  stroke: var(--separation);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+
+.camp-pain-au-chocolat {
+  fill: url(#motif-pain-au-chocolat);
+}
+
+.camp-chocolatine {
+  fill: url(#motif-chocolatine);
+}
+
+.camp-neutre {
+  fill: url(#motif-neutre);
+}
+
+.zone:hover,
+.zone.zone-active {
+  stroke: var(--texte);
+  stroke-width: 2;
+}
+
+.zone:focus,
+.zone:focus-visible {
+  outline: none;
+  stroke: var(--texte);
+  stroke-width: 3;
+}
+
+.encart-cadre {
+  fill: none;
+  stroke: var(--texte);
+  stroke-width: 1;
+}
+
+.encart-titre {
+  fill: var(--texte);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Légende. */
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.legende-pastille {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--texte);
+}
+
+.echantillon-pain-au-chocolat {
+  fill: url(#motif-pain-au-chocolat);
+}
+
+.echantillon-chocolatine {
+  fill: url(#motif-chocolatine);
+}
+
+.echantillon-neutre {
+  fill: url(#motif-neutre);
+}
+
+/* Lien d'évitement : visible au focus clavier, cible d'au moins 44 px. */
+.lien-evitement {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  color: var(--accent);
+}
+
+/* Panneau de détail d'un département. */
+.panneau {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 2px solid var(--texte);
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
+
+.panneau:focus-visible {
+  outline: 3px solid var(--texte);
+  outline-offset: 2px;
+}
+
+.panneau h3 {
+  margin: 0 0 0.5rem;
+}
+
+.panneau-parts {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+/* Tableau des résultats : défilement horizontal sur petit écran. */
+.tableau-region {
+  margin-top: 1rem;
+}
+
+.tableau-defilement {
+  overflow-x: auto;
+}
+
+.tableau-defilement table {
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.tableau-defilement caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+}
+
+/* Pied de page : source et licence du fond de carte. */
+.pied-de-page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-size: 0.875rem;
+}

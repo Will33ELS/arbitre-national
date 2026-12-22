@@ -1,0 +1,16 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-carte",
+  "version": 1,
+  "writes": [
+    { "path": "site/" },
+    { "path": "tests/site/" },
+    { "path": "scripts/" },
+    { "path": "eslint.config.js" },
+    { "path": "package.json" },
+    { "path": "package-lock.json" },
+    { "path": "dist/" },
+    { "path": "coverage/" },
+    { "path": "node_modules/" }
+  ]
+}

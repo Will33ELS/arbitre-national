@@ -1,0 +1,24 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-tranche-vote",
+  "version": 1,
+  "writes": [
+    { "path": "package.json" },
+    { "path": "package-lock.json" },
+    { "path": "tsconfig.json" },
+    { "path": ".prettierrc" },
+    { "path": "eslint.config.js" },
+    { "path": "vitest.config.ts" },
+    { "path": ".gitignore" },
+    { "path": "openapi.yaml" },
+    { "path": "referentiel/" },
+    { "path": "src/" },
+    { "path": "site/" },
+    { "path": "tests/" },
+    { "path": "scripts/" },
+    { "path": "terraform/" },
+    { "path": "dist/" },
+    { "path": "coverage/" },
+    { "path": "node_modules/" }
+  ]
+}

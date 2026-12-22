@@ -1,0 +1,1 @@
+VERIFIER_SANS_PLAN=1 bash scripts/verifier.sh

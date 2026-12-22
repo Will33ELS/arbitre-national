@@ -1,0 +1,18 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-durcissement",
+  "version": 1,
+  "writes": [
+    { "path": "terraform/apigw.tf" },
+    { "path": "terraform/variables.tf" },
+    { "path": "tests/infra/durcissement-terraform.test.ts" },
+    { "path": "tests/infra/scripts.test.ts" },
+    { "path": "tests/site/accessibilite.test.ts" },
+    { "path": "scripts/test-fumee.sh" },
+    { "path": "scripts/verifier.sh" },
+    { "path": "docs/deploiement.md" },
+    { "path": "docs/accessibilite.md" },
+    { "path": "package.json" },
+    { "path": "package-lock.json" }
+  ]
+}

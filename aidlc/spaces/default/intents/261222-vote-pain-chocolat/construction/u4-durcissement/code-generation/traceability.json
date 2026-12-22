@@ -1,0 +1,60 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-durcissement",
+  "upstream_ids": [
+    "AC1.5.1",
+    "AC1.5.2",
+    "AC4.3.1",
+    "AC4.3.2",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR8.9",
+    "NFR8.10"
+  ],
+  "coverage": [
+    { "id": "AC1.5.1", "status": "OK", "target": "tests/vote/handler.test.ts" },
+    { "id": "AC1.5.2", "status": "OK", "target": "terraform/apigw.tf" },
+    {
+      "id": "AC4.3.1",
+      "status": "N/A",
+      "target": "Stockage des votes construit par u1-tranche-vote ; cette unité n'ajoute aucune donnée."
+    },
+    { "id": "AC4.3.2", "status": "OK", "target": "tests/infra/durcissement-terraform.test.ts" },
+    { "id": "NFR3.1", "status": "OK", "target": "terraform/apigw.tf" },
+    { "id": "NFR3.2", "status": "OK", "target": "terraform/variables.tf" },
+    { "id": "NFR3.3", "status": "OK", "target": "tests/infra/durcissement-terraform.test.ts" },
+    {
+      "id": "NFR3.4",
+      "status": "N/A",
+      "target": "Limite globale par route acceptée (pas de limite par visiteur) ; consignée dans docs/deploiement.md, rien à construire."
+    },
+    { "id": "NFR4.1", "status": "OK", "target": "terraform/apigw.tf" },
+    {
+      "id": "NFR4.2",
+      "status": "N/A",
+      "target": "CloudWatch Logs accepté comme dépendance implicite de Lambda et API Gateway ; aucune ressource ajoutée."
+    },
+    { "id": "NFR4.3", "status": "OK", "target": "tests/infra/durcissement-terraform.test.ts" },
+    {
+      "id": "NFR5.1",
+      "status": "N/A",
+      "target": "Aucune donnée personnelle ajoutée par cette unité ; régions eu-west-3 et eu-west-1 inchangées."
+    },
+    { "id": "NFR5.2", "status": "OK", "target": "docs/deploiement.md" },
+    { "id": "NFR6.1", "status": "OK", "target": "tests/site/accessibilite.test.ts" },
+    { "id": "NFR6.2", "status": "OK", "target": "docs/accessibilite.md" },
+    { "id": "NFR6.3", "status": "OK", "target": "docs/accessibilite.md" },
+    { "id": "NFR8.9", "status": "OK", "target": "tests/infra/durcissement-terraform.test.ts" },
+    { "id": "NFR8.10", "status": "OK", "target": "scripts/test-fumee.sh" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-carte",
+  "upstream_ids": [
+    "NFR1.1", "NFR2.1", "NFR3.1", "NFR3.2", "NFR3.3", "NFR5.1", "NFR5.2", "NFR5.3",
+    "NFR5.4", "NFR5.5", "NFR6.1", "NFR7.1", "NFR7.2", "NFR7.3", "NFR8.1", "NFR8.2"
+  ],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "Site statique : CloudFront sans réglage propre (performance-design.md, logical-components.md)" },
+    { "id": "NFR2.1", "status": "OK", "target": "Relecture unique sans cache après « vote confirmé » (performance-design.md)" },
+    { "id": "NFR3.1", "status": "OK", "target": "Écriture en texte simple et liste fermée des camps (security-design.md)" },
+    { "id": "NFR3.2", "status": "OK", "target": "CSP de u1, aucun script ni style en ligne (security-design.md)" },
+    { "id": "NFR3.3", "status": "OK", "target": "Appels limités à /api/* du même domaine (security-design.md)" },
+    { "id": "NFR5.1", "status": "OK", "target": "Totaux par département uniquement, rien de stocké (security-design.md)" },
+    { "id": "NFR5.2", "status": "OK", "target": "HTTPS uniquement via CloudFront (security-design.md)" },
+    { "id": "NFR5.3", "status": "OK", "target": "Fichiers statiques dans le compartiment existant (logical-components.md)" },
+    { "id": "NFR5.4", "status": "OK", "target": "Fond de carte contrôlé à la construction (security-design.md)" },
+    { "id": "NFR5.5", "status": "OK", "target": "Pico.css compté dans le plafond de poids (performance-design.md)" },
+    { "id": "NFR6.1", "status": "OK", "target": "Contraste vérifié, clavier, cibles de 44 px hors carte (performance-design.md)" },
+    { "id": "NFR7.1", "status": "OK", "target": "Une requête, scripts différés, test de fumée (performance-design.md)" },
+    { "id": "NFR7.2", "status": "OK", "target": "Redessin par classes après relecture (performance-design.md)" },
+    { "id": "NFR7.3", "status": "OK", "target": "Contrôle de construction du plafond de 300 Ko (performance-design.md)" },
+    { "id": "NFR8.1", "status": "OK", "target": "TDD et 80 % de couverture en CI (performance-design.md)" },
+    { "id": "NFR8.2", "status": "OK", "target": "Prettier, ESLint, terraform fmt en CI (performance-design.md)" }
+  ]
+}

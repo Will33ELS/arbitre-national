@@ -1,0 +1,123 @@
+name: Déploiement
+
+# Lancement manuel uniquement : un seul environnement (production), déploiement contrôlé.
+# Prérequis (voir docs/deploiement.md, section 9) : bucket d'état, rôle AWS OIDC, variables et secret GitHub.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Action à lancer'
+        type: choice
+        options:
+          - deployer
+          - detruire
+        default: deployer
+      confirmation:
+        description: 'Pour détruire, saisir DETRUIRE'
+        type: string
+        required: false
+
+# Un seul déploiement ou une seule destruction à la fois (l'état distant est aussi verrouillé).
+concurrency:
+  group: infrastructure
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  TF_VERSION: '1.12.2'
+  NODE_VERSION: '22'
+  TF_STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+  TF_VAR_cle_administration: ${{ secrets.CLE_ADMINISTRATION }}
+
+jobs:
+  verifier:
+    name: Vérifier (format, build, tests, validate)
+    if: inputs.action == 'deployer'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+      - run: npm ci
+      # Sans identifiants AWS : le plan est fait dans le job de déploiement.
+      - run: VERIFIER_SANS_PLAN=1 bash scripts/verifier.sh
+
+  deployer:
+    name: Déployer
+    needs: verifier
+    if: inputs.action == 'deployer'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: eu-west-3
+      - run: npm ci
+      - name: Construire
+        run: bash scripts/build.sh
+      - name: État distant
+        run: bash scripts/ci-backend.sh
+      - run: terraform -chdir=terraform init -input=false
+      - name: Contrôler l'accès à Bedrock
+        run: bash scripts/verifier-bedrock.sh
+      - name: Plan
+        run: terraform -chdir=terraform plan -input=false -out=plan.tfplan
+      - name: Appliquer
+        run: terraform -chdir=terraform apply -input=false plan.tfplan
+      - name: Test de fumée
+        run: |
+          domaine="$(terraform -chdir=terraform output -raw distribution_cloudfront)"
+          bash scripts/test-fumee.sh "https://${domaine}"
+
+  detruire:
+    name: Détruire l'infrastructure
+    if: inputs.action == 'detruire' && inputs.confirmation == 'DETRUIRE'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: eu-west-3
+      - run: npm ci
+      # Terraform lit les archives des Lambdas dans dist/ même pour détruire.
+      - name: Construire
+        run: bash scripts/build.sh
+      - name: État distant
+        run: bash scripts/ci-backend.sh
+      - run: terraform -chdir=terraform init -input=false
+      - name: Détruire
+        run: terraform -chdir=terraform destroy -input=false -auto-approve

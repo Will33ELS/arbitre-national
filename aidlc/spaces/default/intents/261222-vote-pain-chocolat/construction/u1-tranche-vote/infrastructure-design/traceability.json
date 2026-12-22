@@ -1,0 +1,236 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-tranche-vote",
+  "upstream_ids": [
+    "NFR7.1",
+    "NFR7.3",
+    "NFR7.4",
+    "NFR7.2",
+    "NFR7.5",
+    "NFR6.1",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR3.5",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR1.1",
+    "NFR1.3",
+    "NFR1.2",
+    "NFR1.4",
+    "NFR1.5",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR1.8",
+    "NFR1.6",
+    "NFR1.7",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR4.6",
+    "NFR5.5",
+    "NFR5.6",
+    "NFR5.7",
+    "NFR5.8",
+    "NFR8.1",
+    "NFR8.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "infrastructure-specification: deux Lambdas 256 Mo, délai 5 s, derrière l'API HTTP (routes /api/votes et /api/resultats)"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "OK",
+      "target": "infrastructure-specification: table DynamoDB à la demande, clé codeDepartement, récupération à un instant donné"
+    },
+    {
+      "id": "NFR5.7",
+      "status": "OK",
+      "target": "infrastructure-specification: région eu-west-3 ; Bedrock hors u1"
+    },
+    {
+      "id": "NFR5.8",
+      "status": "OK",
+      "target": "infrastructure-specification: Terraform, services autorisés, exceptions CloudWatch Logs et IAM signalées"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "cicd-pipeline: étapes 2 et 3, tests TDD et couverture d'au moins 80 % avant déploiement"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "cicd-pipeline: étape 1, Prettier, ESLint et terraform fmt -check"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "monitoring-design: journaux JSON structurés des deux Lambdas"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "monitoring-design: rétention des journaux de 14 jours"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "monitoring-design: aucune adresse IP ni donnée personnelle journalisée"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "monitoring-design: aucune alarme ni tableau de bord, conformément à [Q4]"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "infrastructure-specification: journaux d'accès API Gateway sans adresse IP"
+    },
+    {
+      "id": "NFR4.6",
+      "status": "OK",
+      "target": "infrastructure-specification: CloudWatch Logs implicite, rétention 14 jours, exception à valider"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "monitoring-design: latence API Gateway p95 sous 2 s relevée à la demande"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "infrastructure-specification: Lambda de vote, un appel UpdateItem"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "infrastructure-specification: CloudFront sans cache sur /api/resultats ; Lambda de résultats en Scan"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "infrastructure-specification: Lambda 256 Mo, délai 5 s"
+    },
+    {
+      "id": "NFR7.5",
+      "status": "OK",
+      "target": "infrastructure-specification: aucune concurrence provisionnée"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "infrastructure-specification: S3 + CloudFront, site statique léger et mis en cache"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "infrastructure-specification: validation dans la Lambda, erreurs génériques"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "infrastructure-specification: étape nommée de l'API HTTP pour la limite posée par u4"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "N/A",
+      "target": "N/A: risque accepté, aucune ressource"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "infrastructure-specification: un rôle IAM par Lambda (UpdateItem / Scan)"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "OK",
+      "target": "infrastructure-specification: politique d'en-têtes de réponse CloudFront"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "infrastructure-specification: table sans donnée personnelle, journaux sans IP"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "infrastructure-specification: ressources en eu-west-3"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "infrastructure-specification: seuls S3, CloudFront, API Gateway, Lambda, DynamoDB (CloudWatch Logs implicite signalé)"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "infrastructure-specification: chiffrement S3 et DynamoDB, HTTPS imposé"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "infrastructure-specification: Lambdas sans état"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "infrastructure-specification: limite de débit de u4 sur l'étape de l'API"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "infrastructure-specification: DynamoDB à la demande"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "infrastructure-specification: table de 101 lignes, clé codeDepartement"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "infrastructure-specification: mise à jour atomique par la Lambda de vote"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "infrastructure-specification: Scan fortement cohérent, pas de cache sur les résultats"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "infrastructure-specification: récupération à un instant donné sur la table"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "infrastructure-specification: délais clients et essais par Lambda"
+    },
+    {
+      "id": "NFR1.8",
+      "status": "OK",
+      "target": "infrastructure-specification: une seule tentative d'écriture"
+    },
+    {
+      "id": "NFR1.6",
+      "status": "OK",
+      "target": "monitoring-design: SLO de disponibilité 99,9 % relevé à la demande"
+    },
+    {
+      "id": "NFR1.7",
+      "status": "OK",
+      "target": "cicd-pipeline: retour arrière par redéploiement et restauration de la table"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "pain-choc-ou-chocolatine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pain au chocolat ou chocolatine ? Vote, résultats par département.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:unit": "vitest run tests/shared tests/repository tests/vote tests/resultats tests/site tests/argumentaire tests/infra",
+    "test:coverage": "vitest run --coverage --coverage.thresholds.lines=80",
+    "lint": "eslint .",
+    "format:check": "prettier --check src tests site docs referentiel openapi.yaml package.json tsconfig.json vitest.config.ts eslint.config.js",
+    "build": "bash scripts/build.sh"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1195.0",
+    "@eslint/js": "^10.0.1",
+    "@picocss/pico": "^2.1.1",
+    "@types/aws-lambda": "^8.10.166",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "aws-sdk-client-mock": "^4.1.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1195.0"
+  }
+}
