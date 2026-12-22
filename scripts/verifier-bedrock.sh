@@ -7,13 +7,13 @@
 #
 # Variables facultatives (mêmes valeurs par défaut que terraform/variables.tf) :
 #   REGION_ARGUMENTAIRE        région de la fonction            (eu-west-1)
-#   MODELE_BEDROCK             identifiant du modèle de base    (anthropic.claude-3-haiku-20240307-v1:0)
-#   PROFIL_INFERENCE_BEDROCK   identifiant du profil UE         (eu.anthropic.claude-3-haiku-20240307-v1:0)
+#   MODELE_BEDROCK             identifiant du modèle de base    (anthropic.claude-haiku-4-5-20251001-v1:0)
+#   PROFIL_INFERENCE_BEDROCK   identifiant du profil UE         (eu.anthropic.claude-haiku-4-5-20251001-v1:0)
 set -euo pipefail
 
 region="${REGION_ARGUMENTAIRE:-eu-west-1}"
-modele="${MODELE_BEDROCK:-anthropic.claude-3-haiku-20240307-v1:0}"
-profil="${PROFIL_INFERENCE_BEDROCK:-eu.anthropic.claude-3-haiku-20240307-v1:0}"
+modele="${MODELE_BEDROCK:-anthropic.claude-haiku-4-5-20251001-v1:0}"
+profil="${PROFIL_INFERENCE_BEDROCK:-eu.anthropic.claude-haiku-4-5-20251001-v1:0}"
 
 if ! command -v aws > /dev/null; then
   echo "ERREUR : l'AWS CLI est absente du PATH." >&2
@@ -23,12 +23,15 @@ fi
 explication_acces() {
   cat >&2 << EOF
 
-L'accès au modèle doit être activé À LA MAIN dans le compte AWS, en ${region} et dans chaque
-région de destination du profil d'inférence (console Amazon Bedrock, « Model access » / accès aux
-modèles : demander l'accès au modèle Claude Haiku d'Anthropic). Terraform ne le fait pas.
-Vérifiez aussi que l'identifiant du modèle et celui du profil ci-dessus sont ceux de votre compte,
-puis reportez-les dans terraform/variables.tf (modele_bedrock, profil_inference_bedrock) et dans
-la liste regions_profil_inference de terraform/argumentaire.tf.
+Les modèles Bedrock sont activés par défaut : il n'y a plus d'accès à demander dans la console.
+Causes probables :
+  - l'identifiant du modèle ou du profil n'existe plus ou n'est pas offert en ${region} (modèle
+    arrivé en fin de vie, par exemple) : choisissez un modèle actif et reportez les identifiants
+    dans terraform/variables.tf (modele_bedrock, profil_inference_bedrock) et la liste
+    regions_profil_inference de terraform/argumentaire.tf ;
+  - pour un modèle Anthropic, le formulaire d'utilisation (cas d'usage) n'a jamais été rempli dans
+    le compte : faites un premier essai dans le « Playground » de la console Bedrock ;
+  - le rôle ou l'utilisateur AWS n'a pas bedrock:InvokeModel (voir docs/politiques-iam.md).
 EOF
 }
 
