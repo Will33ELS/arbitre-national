@@ -132,7 +132,9 @@ Attachez-lui cette politique en ligne. Elle couvre les six services autorisés e
         "apigateway:POST",
         "apigateway:PUT",
         "apigateway:PATCH",
-        "apigateway:DELETE"
+        "apigateway:DELETE",
+        "apigateway:TagResource",
+        "apigateway:UntagResource"
       ],
       "Resource": [
         "arn:aws:apigateway:*::/apis",

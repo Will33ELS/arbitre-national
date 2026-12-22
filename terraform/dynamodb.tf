@@ -13,7 +13,5 @@ resource "aws_dynamodb_table" "resultats" {
     enabled = true
   }
 
-  server_side_encryption {
-    enabled = true
-  }
+  # Chiffrement au repos par la clé détenue par AWS (par défaut) : pas de clé KMS gérée à créer ni à autoriser.
 }
