@@ -237,6 +237,42 @@ Attachez-lui cette politique en ligne. Elle couvre les six services autorisés e
       "Resource": "*"
     },
     {
+      "Sid": "DomaineCertificatAcm",
+      "Effect": "Allow",
+      "Action": [
+        "acm:RequestCertificate",
+        "acm:DescribeCertificate",
+        "acm:DeleteCertificate",
+        "acm:ListTagsForCertificate",
+        "acm:AddTagsToCertificate",
+        "acm:RemoveTagsFromCertificate"
+      ],
+      "Resource": "arn:aws:acm:us-east-1:<COMPTE>:certificate/*"
+    },
+    {
+      "Sid": "DomaineRoute53Enregistrements",
+      "Effect": "Allow",
+      "Action": [
+        "route53:ChangeResourceRecordSets",
+        "route53:ListResourceRecordSets",
+        "route53:GetHostedZone",
+        "route53:ListTagsForResource"
+      ],
+      "Resource": "arn:aws:route53:::hostedzone/<ID_ZONE_ROUTE53>"
+    },
+    {
+      "Sid": "DomaineRoute53Suivi",
+      "Effect": "Allow",
+      "Action": ["route53:GetChange"],
+      "Resource": "arn:aws:route53:::change/*"
+    },
+    {
+      "Sid": "DomaineRoute53Liste",
+      "Effect": "Allow",
+      "Action": ["acm:ListCertificates", "route53:ListHostedZones"],
+      "Resource": "*"
+    },
+    {
       "Sid": "ControleBedrock",
       "Effect": "Allow",
       "Action": [

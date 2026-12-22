@@ -56,6 +56,10 @@ jobs:
     if: inputs.action == 'deployer'
     runs-on: ubuntu-latest
     environment: production
+    # Domaine personnalisé : variables de l'environnement production ; vides, le site reste sur CloudFront.
+    env:
+      TF_VAR_nom_domaine: ${{ vars.NOM_DOMAINE }}
+      TF_VAR_id_zone_route53: ${{ vars.ID_ZONE_ROUTE53 }}
     permissions:
       contents: read
       id-token: write
@@ -95,6 +99,10 @@ jobs:
     if: inputs.action == 'detruire' && inputs.confirmation == 'DETRUIRE'
     runs-on: ubuntu-latest
     environment: production
+    # Domaine personnalisé : variables de l'environnement production ; vides, le site reste sur CloudFront.
+    env:
+      TF_VAR_nom_domaine: ${{ vars.NOM_DOMAINE }}
+      TF_VAR_id_zone_route53: ${{ vars.ID_ZONE_ROUTE53 }}
     permissions:
       contents: read
       id-token: write

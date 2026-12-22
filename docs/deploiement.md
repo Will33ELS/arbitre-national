@@ -107,6 +107,11 @@ Le workflow `.github/workflows/deploiement.yml` est un **lancement manuel** (ong
    - Variable `AWS_ROLE_ARN` : l'ARN du rôle.
    - Variable `TF_STATE_BUCKET` : le nom du bucket d'état.
    - Secret `CLE_ADMINISTRATION` : la clé d'administration (au moins 32 caractères).
+   - Variables de l'environnement `production`, pour le domaine personnalisé (facultatif) : `NOM_DOMAINE` (par exemple `arbitre-national.aws.william-aventin.fr`) et `ID_ZONE_ROUTE53` (identifiant de la zone hébergée qui le contient). Les deux ensemble, ou aucune.
+
+### Domaine personnalisé (production)
+
+Avec `NOM_DOMAINE` et `ID_ZONE_ROUTE53`, Terraform crée (`terraform/domaine.tf`) un certificat ACM en `us-east-1` validé par DNS dans la zone, rattache le domaine à la distribution CloudFront et crée les alias Route 53 `A` et `AAAA`. Sans ces variables, rien n'est créé et le site reste sur l'URL CloudFront, comme en développement. En local : `terraform apply -var nom_domaine=... -var id_zone_route53=...`. La sortie `url_site` donne l'adresse publique ; le test de fumée du workflow continue d'appeler l'URL CloudFront, sans attendre la propagation DNS. Route 53 et ACM s'ajoutent aux six services d'origine, uniquement pour cette option.
 
 Pour tester le workflow sans toucher à AWS, lancez seulement la vérification : `VERIFIER_SANS_PLAN=1 bash scripts/verifier.sh`.
 

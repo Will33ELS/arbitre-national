@@ -20,6 +20,11 @@ output "distribution_cloudfront" {
   value       = aws_cloudfront_distribution.site.domain_name
 }
 
+output "url_site" {
+  description = "URL publique du site : le domaine personnalisé s'il est configuré, sinon l'URL CloudFront."
+  value       = "https://${local.domaine_actif ? var.nom_domaine : aws_cloudfront_distribution.site.domain_name}"
+}
+
 output "nom_stage_api" {
   description = "Nom de l'étape API Gateway où u4 pose la limite de débit."
   value       = aws_apigatewayv2_stage.prod.name

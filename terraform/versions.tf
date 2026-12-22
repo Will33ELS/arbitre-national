@@ -14,6 +14,18 @@ terraform {
   }
 }
 
+# Certificats ACM des distributions CloudFront : uniquement en us-east-1.
+provider "aws" {
+  alias  = "virginie"
+  region = "us-east-1"
+
+  default_tags {
+    tags = {
+      Projet = var.nom_projet
+    }
+  }
+}
+
 provider "aws" {
   region = var.region
 

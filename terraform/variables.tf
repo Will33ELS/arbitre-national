@@ -61,6 +61,23 @@ variable "cle_administration" {
   }
 }
 
+variable "nom_domaine" {
+  description = "Nom de domaine du site (production), par exemple arbitre-national.aws.william-aventin.fr. Vide : pas de domaine, URL CloudFront."
+  type        = string
+  default     = ""
+}
+
+variable "id_zone_route53" {
+  description = "Identifiant de la zone hébergée Route 53 qui contient nom_domaine. Obligatoire avec nom_domaine."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = (var.nom_domaine == "") == (var.id_zone_route53 == "")
+    error_message = "nom_domaine et id_zone_route53 vont ensemble : renseignez les deux, ou aucun."
+  }
+}
+
 variable "modele_bedrock" {
   description = "Identifiant du modèle de base Bedrock (Claude Haiku) ; à confirmer avec scripts/verifier-bedrock.sh."
   type        = string
