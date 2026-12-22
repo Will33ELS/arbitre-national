@@ -142,6 +142,9 @@ resource "aws_apigatewayv2_stage" "argumentaire" {
   name        = var.nom_stage_api
   auto_deploy = true
 
+  # Les route_settings désignent les routes par leur clé : elles doivent exister avant l'étape.
+  depends_on = [aws_apigatewayv2_route.argumentaire_lecture, aws_apigatewayv2_route.argumentaire_regeneration]
+
   route_settings {
     route_key              = "POST /api/argumentaire/regeneration"
     throttling_rate_limit  = 1

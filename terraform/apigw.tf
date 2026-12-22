@@ -43,6 +43,9 @@ resource "aws_apigatewayv2_stage" "prod" {
   name        = var.nom_stage_api
   auto_deploy = true
 
+  # Les route_settings désignent les routes par leur clé : elles doivent exister avant l'étape.
+  depends_on = [aws_apigatewayv2_route.vote, aws_apigatewayv2_route.resultats]
+
   # Limite de débit globale du vote (NFR3.1) ; la clé est exactement celle de la route.
   route_settings {
     route_key              = "POST /api/votes"
