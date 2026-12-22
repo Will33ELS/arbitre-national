@@ -40,7 +40,7 @@ describe('Terraform de l’argumentaire', () => {
     expect(table).toContain('billing_mode = "PAY_PER_REQUEST"');
     expect(table).toContain('hash_key = "cle"');
     expect(table).toMatch(/point_in_time_recovery \{\s*enabled = true/);
-    expect(table).toMatch(/server_side_encryption \{\s*enabled = true/);
+    expect(table).not.toContain('server_side_encryption');
   });
 
   it('retire la table argumentaire et la sortie table_argumentaire d’eu-west-3', () => {
