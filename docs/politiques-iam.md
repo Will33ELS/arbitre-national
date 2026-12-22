@@ -4,11 +4,11 @@ Ce document donne les politiques AWS à créer pour que `.github/workflows/deplo
 
 Remplacez les valeurs entre chevrons :
 
-| Valeur | Exemple | Où la trouver |
-|---|---|---|
-| `<COMPTE>` | `123456789012` | `aws sts get-caller-identity` |
-| `<ORGANISATION>/<DEPOT>` | `mon-org/pain-choc-ou-chocolatine` | URL du dépôt GitHub |
-| `<BUCKET_ETAT>` | `pain-choc-etat-123456789012` | nom donné à `scripts/creer-bucket-etat.sh` |
+| Valeur                   | Exemple                            | Où la trouver                              |
+| ------------------------ | ---------------------------------- | ------------------------------------------ |
+| `<COMPTE>`               | `123456789012`                     | `aws sts get-caller-identity`              |
+| `<ORGANISATION>/<DEPOT>` | `mon-org/pain-choc-ou-chocolatine` | URL du dépôt GitHub                        |
+| `<BUCKET_ETAT>`          | `pain-choc-etat-123456789012`      | nom donné à `scripts/creer-bucket-etat.sh` |
 
 Le préfixe `pain-choc-chocolatine` est la valeur par défaut de la variable Terraform `nom_projet` ; si vous la changez, adaptez-le partout ci-dessous.
 
@@ -126,8 +126,18 @@ Attachez-lui cette politique en ligne. Elle couvre les six services autorisés e
     {
       "Sid": "ApiGateway",
       "Effect": "Allow",
-      "Action": ["apigateway:GET", "apigateway:POST", "apigateway:PUT", "apigateway:PATCH", "apigateway:DELETE"],
-      "Resource": ["arn:aws:apigateway:*::/apis", "arn:aws:apigateway:*::/apis/*", "arn:aws:apigateway:*::/tags/*"]
+      "Action": [
+        "apigateway:GET",
+        "apigateway:POST",
+        "apigateway:PUT",
+        "apigateway:PATCH",
+        "apigateway:DELETE"
+      ],
+      "Resource": [
+        "arn:aws:apigateway:*::/apis",
+        "arn:aws:apigateway:*::/apis/*",
+        "arn:aws:apigateway:*::/tags/*"
+      ]
     },
     {
       "Sid": "CloudFront",
@@ -229,7 +239,11 @@ Attachez-lui cette politique en ligne. Elle couvre les six services autorisés e
     {
       "Sid": "ControleBedrock",
       "Effect": "Allow",
-      "Action": ["bedrock:GetFoundationModel", "bedrock:GetInferenceProfile", "bedrock:InvokeModel"],
+      "Action": [
+        "bedrock:GetFoundationModel",
+        "bedrock:GetInferenceProfile",
+        "bedrock:InvokeModel"
+      ],
       "Resource": [
         "arn:aws:bedrock:*::foundation-model/anthropic.claude-3-haiku-20240307-v1:0",
         "arn:aws:bedrock:*:<COMPTE>:inference-profile/eu.anthropic.claude-3-haiku-20240307-v1:0"
@@ -241,14 +255,14 @@ Attachez-lui cette politique en ligne. Elle couvre les six services autorisés e
 
 ## 4. Ce que la politique couvre, par étape du workflow
 
-| Étape | Permissions utilisées |
-|---|---|
-| Construction (`scripts/build.sh`) | Aucune (locale) |
-| Contrôle Bedrock (`scripts/verifier-bedrock.sh`) | `ControleBedrock` |
-| `terraform init` / état distant | `EtatTerraformListe`, `EtatTerraformObjets` (le verrou `.tflock` est un objet S3) |
-| `terraform plan` / `apply` | Toutes les déclarations ci-dessus |
-| `terraform destroy` | Les mêmes ; les suppressions (`Delete*`) y sont incluses |
-| Test de fumée | Aucune : il n'appelle que l'adresse publique CloudFront |
+| Étape                                            | Permissions utilisées                                                             |
+| ------------------------------------------------ | --------------------------------------------------------------------------------- |
+| Construction (`scripts/build.sh`)                | Aucune (locale)                                                                   |
+| Contrôle Bedrock (`scripts/verifier-bedrock.sh`) | `ControleBedrock`                                                                 |
+| `terraform init` / état distant                  | `EtatTerraformListe`, `EtatTerraformObjets` (le verrou `.tflock` est un objet S3) |
+| `terraform plan` / `apply`                       | Toutes les déclarations ci-dessus                                                 |
+| `terraform destroy`                              | Les mêmes ; les suppressions (`Delete*`) y sont incluses                          |
+| Test de fumée                                    | Aucune : il n'appelle que l'adresse publique CloudFront                           |
 
 ## 5. Politique du bucket d'état
 
