@@ -101,7 +101,7 @@ Le workflow `.github/workflows/deploiement.yml` est un **lancement manuel** (ong
 ### Mise en place (une seule fois)
 
 1. **État distant** : `bash scripts/creer-bucket-etat.sh <nom-du-bucket>` (bucket S3 privé, versionné, chiffré ; verrou par fichier `.tflock`, sans DynamoDB). Si une infrastructure existe déjà avec l'état local, importez-la d'abord : `terraform -chdir=terraform init -migrate-state` après `TF_STATE_BUCKET=<bucket> bash scripts/ci-backend.sh`.
-2. **Accès AWS par OIDC** (aucune clé longue durée) : créez dans IAM le fournisseur d'identité `token.actions.githubusercontent.com` (audience `sts.amazonaws.com`) et un rôle dont la politique de confiance limite `sub` à `repo:<organisation>/<dépôt>:environment:production`. Ses droits couvrent S3 (dont le bucket d'état), CloudFront, API Gateway, Lambda, DynamoDB, Bedrock, plus IAM et CloudWatch Logs pour les rôles et groupes de journaux de l'application.
+2. **Accès AWS par OIDC** (aucune clé longue durée) : créez le fournisseur d'identité et le rôle décrits, avec toutes les politiques, dans [`politiques-iam.md`](politiques-iam.md).
 3. **Dans GitHub** (Settings) :
    - Environment `production` : ajoutez des relecteurs requis pour valider chaque déploiement et chaque destruction.
    - Variable `AWS_ROLE_ARN` : l'ARN du rôle.
