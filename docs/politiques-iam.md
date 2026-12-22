@@ -2,13 +2,14 @@
 
 Ce document donne les politiques AWS à créer pour que `.github/workflows/deploiement.yml` déploie et détruise l'infrastructure (voir [`deploiement.md`](deploiement.md), section 9). Le workflow se connecte à AWS par OIDC : aucune clé d'accès longue durée.
 
-Remplacez les valeurs entre chevrons :
+Remplacez les valeurs entre chevrons (les déclarations `Domaine*` ne servent que si vous configurez un domaine personnalisé, voir `deploiement.md`) :
 
-| Valeur                   | Exemple                            | Où la trouver                              |
-| ------------------------ | ---------------------------------- | ------------------------------------------ |
-| `<COMPTE>`               | `123456789012`                     | `aws sts get-caller-identity`              |
-| `<ORGANISATION>/<DEPOT>` | `mon-org/pain-choc-ou-chocolatine` | URL du dépôt GitHub                        |
-| `<BUCKET_ETAT>`          | `pain-choc-etat-123456789012`      | nom donné à `scripts/creer-bucket-etat.sh` |
+| Valeur                   | Exemple                            | Où la trouver                                             |
+| ------------------------ | ---------------------------------- | --------------------------------------------------------- |
+| `<COMPTE>`               | `123456789012`                     | `aws sts get-caller-identity`                             |
+| `<ORGANISATION>/<DEPOT>` | `mon-org/pain-choc-ou-chocolatine` | URL du dépôt GitHub                                       |
+| `<BUCKET_ETAT>`          | `pain-choc-etat-123456789012`      | nom donné à `scripts/creer-bucket-etat.sh`                |
+| `<ID_ZONE_ROUTE53>`      | `Z0123456789ABCDEFGHIJ`            | console Route 53 ; seulement pour le domaine personnalisé |
 
 Le préfixe `pain-choc-chocolatine` est la valeur par défaut de la variable Terraform `nom_projet` ; si vous la changez, adaptez-le partout ci-dessous.
 
