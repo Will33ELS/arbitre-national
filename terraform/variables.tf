@@ -64,11 +64,11 @@ variable "cle_administration" {
 variable "modele_bedrock" {
   description = "Identifiant du modèle de base Bedrock (Claude Haiku) ; à confirmer avec scripts/verifier-bedrock.sh."
   type        = string
-  default     = "anthropic.claude-3-haiku-20240307-v1:0"
+  default     = "anthropic.claude-haiku-4-5-20251001-v1:0"
 }
 
 variable "profil_inference_bedrock" {
   description = "Identifiant du profil d'inférence UE appelé par la fonction ; à confirmer avec scripts/verifier-bedrock.sh."
   type        = string
-  default     = "eu.anthropic.claude-3-haiku-20240307-v1:0"
+  default     = "eu.anthropic.claude-haiku-4-5-20251001-v1:0"
 }

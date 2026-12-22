@@ -3,7 +3,7 @@ locals {
   nom_lambda_argumentaire = "${var.nom_projet}-argumentaire"
   # Régions de destination du profil d'inférence UE du modèle ; à confirmer avec
   # scripts/verifier-bedrock.sh avant le déploiement.
-  regions_profil_inference = ["eu-west-1", "eu-west-3", "eu-central-1"]
+  regions_profil_inference = ["eu-west-1", "eu-west-3", "eu-central-1", "eu-north-1", "eu-south-1", "eu-south-2"]
 }
 
 data "archive_file" "argumentaire" {

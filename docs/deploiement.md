@@ -8,7 +8,7 @@ Services AWS utilisés : S3, CloudFront, API Gateway, Lambda, DynamoDB et Bedroc
 
 - **Outils** : Node.js 22 ou plus, `npm`, Terraform, l'AWS CLI et `curl`.
 - **Identifiants AWS** : un profil ou des variables d'environnement qui donnent accès aux deux régions (`aws sts get-caller-identity` doit répondre).
-- **Accès aux modèles Bedrock** : l'accès au modèle Claude Haiku doit être accordé dans la console Bedrock de la région `eu-west-1`. `scripts/verifier-bedrock.sh` le contrôle (étape 4).
+- **Accès aux modèles Bedrock** : les modèles Bedrock sont activés par défaut, mais le modèle Claude Haiku 4.5 doit être actif et offert en `eu-west-1` (un premier essai dans le Playground de la console peut être demandé pour valider l'usage d'Anthropic). `scripts/verifier-bedrock.sh` le contrôle (étape 4).
 - **Clé d'administration** : la variable Terraform `cle_administration` (au moins 32 caractères, sensible) protège la régénération de l'argumentaire. Elle n'a pas de valeur par défaut et ne s'écrit jamais dans le dépôt. Fournissez-la à l'exécution :
 
   ```bash

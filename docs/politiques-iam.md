@@ -245,8 +245,8 @@ Attachez-lui cette politique en ligne. Elle couvre les six services autorisés e
         "bedrock:InvokeModel"
       ],
       "Resource": [
-        "arn:aws:bedrock:*::foundation-model/anthropic.claude-3-haiku-20240307-v1:0",
-        "arn:aws:bedrock:*:<COMPTE>:inference-profile/eu.anthropic.claude-3-haiku-20240307-v1:0"
+        "arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:*:<COMPTE>:inference-profile/eu.anthropic.claude-haiku-4-5-20251001-v1:0"
       ]
     }
   ]
